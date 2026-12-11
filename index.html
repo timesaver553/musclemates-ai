@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111318">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MuscleMates AI · Prototype</title>
+<style>
+:root{--bg:#101116;--panel:#191b23;--panel2:#222530;--text:#f5f5f7;--muted:#a7a9b5;--pink:#ff4f91;--violet:#9b7bff;--line:#303340;--green:#75d6ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#101116ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 17px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;font-size:19px;letter-spacing:-.5px}.brand span{color:var(--pink)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+main{max-width:760px;margin:auto;padding:20px 16px 100px}.hero{padding:22px 19px;border:1px solid #423047;border-radius:22px;background:radial-gradient(circle at 90% 0,#4b2450 0,transparent 42%),linear-gradient(135deg,#24202e,#171923)}
+.hero h1{font-size:29px;line-height:1.08;margin:0 0 9px;letter-spacing:-1px}.hero p{color:#d0cbd7;margin:0 0 16px}.pill{display:inline-flex;border:1px solid #6d4967;color:#ffc4df;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.primary,.secondary,.tab{border:0;border-radius:13px;padding:11px 15px;font-weight:750}.primary{background:linear-gradient(100deg,var(--pink),#aa72ff);color:white}.secondary{background:#34303d;color:white;border:1px solid #51465a}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:25px 2px 13px}.sectionhead h2{margin:0;font-size:20px}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.char{overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:18px}.portrait{height:185px;display:flex;align-items:end;padding:12px;background:linear-gradient(145deg,#493d50,#242633 55%,#171820);position:relative}.portrait:before{content:"";position:absolute;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle,#e2b3c9,#7b526b 55%,transparent 70%);top:13px;left:50%;transform:translateX(-50%);opacity:.65}.avatar{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;filter:drop-shadow(0 8px 12px #0008)}.tag{position:relative;background:#111b;color:#fff;padding:5px 8px;border-radius:20px;font-size:10px}
+.charinfo{padding:12px}.charinfo h3{margin:0 0 3px;font-size:17px}.charinfo p{margin:0 0 10px;color:var(--muted);font-size:12px;min-height:34px}.charinfo button{width:100%;padding:9px;border-radius:11px;border:1px solid #504057;background:#2b2330;color:#ffd2e6;font-weight:700}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#15161df2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.tab{background:transparent;color:var(--muted);flex:1;max-width:180px;padding:9px 4px;font-size:12px}.tab.active{background:#342437;color:#ffb4d4}
+.view{display:none}.view.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+label{display:block;color:#d6d5dc;font-size:13px;font-weight:700;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #3a3d4a;background:#11131a;color:white;border-radius:11px;padding:11px;outline:none}textarea{min-height:85px;resize:vertical}input[type=range]{padding:0;accent-color:var(--pink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.value{color:#ff9ec7;font-weight:800}.hint{font-size:12px;color:var(--muted)}.profiletop{display:flex;gap:13px;align-items:center}.face{width:70px;height:70px;border-radius:18px;background:linear-gradient(140deg,#81536f,#30273e);display:grid;place-items:center;font-size:37px}.toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#252b30;border:1px solid #52665f;padding:10px 15px;border-radius:12px;display:none;z-index:20;box-shadow:0 8px 25px #0008}.empty{color:var(--muted);text-align:center;padding:20px}
+@media(min-width:600px){.portrait{height:230px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">MUSCLE<span>MATES</span> AI</div><div class="sub">Your AI companion community</div></div><div class="pill">BETA PROTOTYPE</div></header>
+<main>
+<section id="discover" class="view active">
+ <div class="hero"><div class="pill">MEET YOUR NEXT FAVORITE</div><h1>Strength has<br>a personality. 💪</h1><p>Discover fictional adult AI companions, get to know their stories, or create someone entirely your own.</p><div class="actions"><button class="primary" onclick="showView('studio')">＋ Create a character</button><button class="secondary" onclick="showToast('Character chat preview is coming in the next build.')">Explore chats</button></div></div>
+ <div class="sectionhead"><h2>Discover characters</h2><small>Fictional adults · AI companions</small></div>
+ <div class="grid" id="characterGrid"></div>
+</section>
+<section id="studio" class="view">
+ <div class="sectionhead"><div><h2>Character Studio</h2><small>Build a companion with her own story</small></div><span class="pill">CREATE</span></div>
+ <div class="card">
+  <div class="profiletop"><div class="face" id="previewFace">🏋️‍♀️</div><div><strong id="previewName">Your new character</strong><div class="hint" id="previewTagline">A personality waiting to happen</div></div></div>
+  <label for="name">Character name</label><input id="name" maxlength="28" placeholder="e.g. Jade" oninput="updatePreview()">
+  <div class="two"><div><label for="hair">Hair</label><select id="hair"><option>Black</option><option>Brown</option><option>Blonde</option><option>Red</option><option>Silver</option><option>Pink</option></select></div><div><label for="eyes">Eyes</label><select id="eyes"><option>Brown</option><option>Blue</option><option>Green</option><option>Hazel</option><option>Gray</option></select></div></div>
+  <div class="two"><div><label for="style">Style</label><select id="style"><option>Gym athlete</option><option>Streetwear</option><option>Glamorous</option><option>Casual</option><option>Fantasy warrior</option></select></div><div><label for="voice">Voice</label><select id="voice"><option>Warm and confident</option><option>Playful and energetic</option><option>Calm and thoughtful</option><option>Bold and competitive</option></select></div></div>
+  <label for="muscle">Muscular build <span class="value" id="muscleValue">70</span>/100</label><input id="muscle" type="range" min="0" max="100" value="70" oninput="document.getElementById('muscleValue').textContent=this.value">
+  <label for="personality">Personality</label><textarea id="personality" placeholder="Describe her attitude, humor, interests, strengths and quirks..."></textarea>
+  <label for="backstory">Backstory</label><textarea id="backstory" placeholder="Her age (18+), hometown, occupation, hobbies and personal history..."></textarea>
+  <p class="hint">All characters in MuscleMates AI are fictional adults aged 18 or older.</p>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="saveCharacter()">Save character</button>
+ </div>
+</section>
+<section id="messages" class="view">
+ <div class="sectionhead"><div><h2>Messages</h2><small>Your conversations</small></div></div>
+ <div class="card"><div class="empty">💬<br><strong>Your chats will appear here.</strong><br>Open a character profile to start a conversation. AI chat connection is not enabled in this visual prototype yet.</div></div>
+</section>
+<section id="groups" class="view">
+ <div class="sectionhead"><div><h2>Group chats</h2><small>Bring the crew together</small></div></div>
+ <div class="card"><div class="profiletop"><div class="face">👭</div><div><strong>Up to 5 AI characters</strong><div class="hint">You and your characters in one room</div></div></div><p class="hint">Both you and AI characters will be able to initiate conversations. Each character will keep her own personality and memory.</p><button class="secondary" style="width:100%" onclick="showToast('Group chat engine is planned for a later build.')">Create a group</button></div>
+</section>
+<section id="profile" class="view">
+ <div class="sectionhead"><div><h2>Your settings</h2><small>Control your companion experience</small></div></div>
+ <div class="card"><strong>Character-initiated messages</strong><p class="hint">Characters can occasionally check in and start a conversation.</p><label>Message frequency</label><select><option>Normal · a few times a day</option><option>Low · once a day or less</option><option>High · several times a day</option><option>Off</option></select><label>Quiet hours</label><div class="two"><div><input type="time" value="22:00"></div><div><input type="time" value="08:00"></div></div><p class="hint">Quiet hours are enabled by default in this prototype. Notification delivery requires a future app/backend integration.</p></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-view="discover" onclick="showView('discover')">⌕<br>Discover</button>
+ <button class="tab" data-view="studio" onclick="showView('studio')">✚<br>Create</button>
+ <button class="tab" data-view="messages" onclick="showView('messages')">▤<br>Messages</button>
+ <button class="tab" data-view="groups" onclick="showView('groups')">♧<br>Groups</button>
+ <button class="tab" data-view="profile" onclick="showView('profile')">◉<br>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+{name:"Jade",emoji:"🥊",tag:"Confident · Competitive",desc:"A focused strength athlete who loves a challenge.",personality:"Confident, disciplined, competitive and loyal."},
+{name:"Mia",emoji:"💪",tag:"Playful · Outgoing",desc:"A cheerful gym regular with a big sense of humor.",personality:"Playful, upbeat, social and encouraging."},
+{name:"Raven",emoji:"🖤",tag:"Quiet · Mysterious",desc:"A thoughtful night owl with a creative side.",personality:"Observant, witty, independent and thoughtful."},
+{name:"Scarlett",emoji:"🔥",tag:"Bold · Ambitious",desc:"An ambitious trainer who pushes herself and others.",personality:"Bold, driven, direct and supportive."}
+];
+let custom=JSON.parse(localStorage.getItem('musclemates_custom_characters')||'[]');
+function allChars(){return [...seed,...custom]}
+function render(){document.getElementById('characterGrid').innerHTML=allChars().map((c,i)=>`<article class="char"><div class="portrait"><div class="avatar">${c.emoji||'🏋️‍♀️'}</div><span class="tag">${c.tag||'Custom character'}</span></div><div class="charinfo"><h3>${esc(c.name)}</h3><p>${esc(c.desc||c.personality||'A custom AI companion.')}</p><button onclick="showToast('${esc(c.name)} profile preview selected.')">View profile</button></div></article>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo(0,0)}
+function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function updatePreview(){let n=document.getElementById('name').value.trim()||'Your new character';document.getElementById('previewName').textContent=n;document.getElementById('previewTagline').textContent=document.getElementById('personality').value.slice(0,52)||'A personality waiting to happen'}
+function saveCharacter(){let n=document.getElementById('name').value.trim();if(!n){showToast('Add a character name first.');return}let p=document.getElementById('personality').value.trim();let b=document.getElementById('backstory').value.trim();custom.push({name:n,emoji:'🏋️‍♀️',tag:'Custom · Adult AI',desc:p||b||'Your newly created companion.',personality:p,backstory:b});localStorage.setItem('musclemates_custom_characters',JSON.stringify(custom));render();showView('discover');showToast(n+' added to your character collection!');document.getElementById('name').value='';document.getElementById('personality').value='';document.getElementById('backstory').value='';updatePreview()}
+document.getElementById('personality').addEventListener('input',updatePreview);render();
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
